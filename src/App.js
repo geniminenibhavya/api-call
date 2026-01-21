@@ -1,25 +1,40 @@
 import logo from './logo.svg';
+import accessory from './accessory.png';
 import './App.css';
+import './product-card'
+import { useEffect, useState } from 'react';
+import ProductCard from './product-card';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const [products, updateProducts] = useState([]);
+
+  useEffect(()=>{
+      getProducts();
+}, [])
+
+async function getProducts(){
+  let res = await fetch("https://fakestoreapi.com/products");
+  let productList = await res.json();
+  updateProducts(productList);
+
 }
+  
+  return(
+  <>
+  <h1 className="store-title">
+    <img src={accessory} className="accessory-logo" alt="heading"/>
+    Welcome to Bhavya's Store</h1>
+  <div className="product-list">
+    {products.map((p)=>{
+      return(
+        <ProductCard {...p} key={p.id}></ProductCard>
+      )}
+  )}
+  </div>
+  </>
+  )
+}
+
+
 
 export default App;
