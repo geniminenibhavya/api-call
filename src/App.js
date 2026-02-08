@@ -4,17 +4,21 @@ import './App.css';
 import './product-card'
 import { useEffect, useState } from 'react';
 import ProductCard from './product-card';
+import axios from 'axios';
 
 function App() {
   const [products, updateProducts] = useState([]);
+  let api = axios.create({
+    baseURL : "https://fakestoreapi.com"
+  });
 
   useEffect(()=>{
       getProducts();
 }, [])
 
 async function getProducts(){
-  let res = await fetch("https://fakestoreapi.com/products");
-  let productList = await res.json();
+  let res = await api.get("/products");
+  let productList = res.data;
   updateProducts(productList);
 
 }
